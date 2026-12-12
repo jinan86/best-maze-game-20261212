@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Below — a flooded-temple maze</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<div class="layout">
+  <div class="board-wrap">
+    <canvas id="board" width="864" height="696"></canvas>
+    <div class="overlay" id="overlay">
+      <div class="overlay-card">
+        <h2 id="overlayTitle"></h2>
+        <p id="overlayBody"></p>
+        <button id="overlayButton" type="button"></button>
+      </div>
+    </div>
+  </div>
+  <aside class="panel">
+    <div>
+      <h1>🏮 Lantern Below</h1>
+      <p class="tagline">Five flooded floors. One lantern. Every wrong turn costs time.</p>
+    </div>
+    <div>
+      <div class="floor-line" id="floorLabel">Floor 1 / 5</div>
+      <div class="warning" id="warningLabel"></div>
+    </div>
+    <div class="stat-grid">
+      <div class="stat"><div class="label">⏱ Timer</div><div class="value" id="timerLabel">00:00</div></div>
+      <div class="stat"><div class="label">👣 Moves</div><div class="value" id="movesLabel">0</div></div>
+      <div class="stat"><div class="label">Hearts</div><div class="value hearts" id="heartsLabel">♥♥♥</div></div>
+    </div>
+    <div class="tools">
+      <div class="tool">🗝️ Brass keys<b id="keysLabel">0</b></div>
+      <div class="tool">🧨 Blast charges<b id="chargesLabel">0</b></div>
+      <div class="tool">🫙 Lantern oil<b id="oilsLabel">0</b></div>
+      <div class="tool">⭐ Score<b id="scoreLabel">0</b></div>
+    </div>
+    <div class="minimap-box">
+      <div class="minimap-head"><span>🗺️ Minimap — fog of war</span><span id="exploredLabel">0% explored</span></div>
+      <canvas id="minimap" width="360" height="220"></canvas>
+    </div>
+    <div class="message" id="messageLabel">Reach the golden EXIT door.</div>
+    <div class="buttons">
+      <button id="oilButton" type="button">🫙 Use oil (F)</button>
+      <button id="restartButton" type="button">↺ Restart floor (R)</button>
+    </div>
+    <p class="legend">
+      <b>WASD / arrows</b> or <b>click</b> a neighbouring cell to walk.<br>
+      <b>🗝️ Key</b> opens the locked brass door · <b>🧨 charge</b>: click a cracked orange wall beside you to blast a shortcut.<br>
+      <b>🌀 Shrines</b> teleport · <b>spikes</b> cost a heart +8s · <b>wisps</b> in dead ends steal +6s.<br>
+      Each floor is bigger and darker — your lantern shrinks as you descend.
+    </p>
+  </aside>
+</div>
+<script type="module" src="src/main-game.js"></script>
+</body>
+</html>
